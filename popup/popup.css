@@ -1,0 +1,152 @@
+:root {
+    color-scheme: dark;
+    --glass-surface: rgba(22, 24, 34, 0.46);
+    --glass-highlight: rgba(255, 255, 255, 0.16);
+    --glass-border: rgba(255, 255, 255, 0.28);
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "Segoe UI",
+        sans-serif;
+}
+
+html {
+    min-width: 250px;
+    min-height: 100px;
+    background: transparent;
+}
+
+body {
+    box-sizing: border-box;
+    width: 250px;
+    min-height: 100px;
+    margin: 0;
+    padding: 28px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+
+    color: rgba(255, 255, 255, 0.94);
+
+    /* Вся поверхность popup полупрозрачная */
+    background: linear-gradient(
+        145deg,
+        var(--glass-highlight),
+        transparent 44%
+    ), var(--glass-surface);
+
+    backdrop-filter: blur(30px) saturate(165%);
+    -webkit-backdrop-filter: blur(30px) saturate(165%);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 16px 40px rgba(0, 0, 0, 0.32);
+
+    overflow: hidden;
+}
+
+h1 {
+    margin: 0;
+
+    font-size: 25px;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.25),
+        0 0 18px rgba(255, 255, 255, 0.12);
+}
+
+/* В HTML сейчас написано togle-button */
+.togle-button {
+    width: fit-content;
+    min-width: 116px;
+    min-height: 34px;
+    padding: 7px 16px;
+
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.20),
+        rgba(255, 255, 255, 0.08)
+    );
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 11px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 8px 22px rgba(0, 0, 0, 0.22);
+
+    transition:
+        transform 160ms ease,
+        background-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.togle-button:hover {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.28),
+        rgba(255, 255, 255, 0.12)
+    );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 10px 26px rgba(0, 0, 0, 0.28);
+
+    transform: translateY(-1px);
+}
+
+.togle-button:active {
+    transform: scale(0.98);
+}
+
+.togle-button:focus-visible {
+    outline: 3px solid rgba(125, 190, 255, 0.75);
+    outline-offset: 3px;
+}
+
+.togle-button[aria-pressed="true"] {
+    background: linear-gradient(
+        180deg,
+        rgba(64, 210, 130, 0.75),
+        rgba(25, 150, 90, 0.55)
+    );
+}
+.togle-button:active {
+    background-color: green;
+}
+
+/* Fallback, если размытие недоступно */
+@supports not (backdrop-filter: blur(1px)) {
+    body {
+        background: rgba(40, 43, 58, 0.78);
+    }
+}
+
+@media (forced-colors: active) {
+    body,
+    .togle-button {
+        border-color: CanvasText;
+    }
+}

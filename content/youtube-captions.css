@@ -1,0 +1,15 @@
+.ytp-caption-window-container,
+.ytp-caption-segment {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+}
+
+.ytp-caption-segment {
+    pointer-events: auto !important;
+    cursor: text !important;
+}
+
+.ytp-caption-segment::selection {
+    color: white;
+    background: rgba(40, 120, 255, 0.8);
+}
